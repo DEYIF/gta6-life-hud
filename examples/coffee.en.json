@@ -1,0 +1,11 @@
+{
+  "language": "en",
+  "targets": [
+    {
+      "scene": "coffee_held",
+      "x": 0.50,
+      "y": 0.16,
+      "fictional_brand": "BAD HABIT BREW"
+    }
+  ]
+}

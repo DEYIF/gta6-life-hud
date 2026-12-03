@@ -1,48 +1,80 @@
-# GTA 6 Life HUD
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-把生活照做成 GTA VI 风格的互动截图。上传照片，指定中文或英文，Skill 会根据物品和互动状态放上 PS5 按键、属性图标和短标签。
+<h1 align="center"><img src="assets/readme-cover.webp" alt="GTA 6 Life HUD" width="900"></h1>
 
-这个 SKILL 大概可以实现什么：
-- 手里拿着咖啡时，用 `R1` 和精力、专注图标。靠近咖啡机时用 `△` 显示倒咖啡。
-- 食物一般显示生命图标。摸猫狗可以只显示 `△` 和专注图标。
-- 锁着的车辆按场景显示 `△ 撬锁` 或 `△ 克隆钥匙`，以及 `□ 砸窗`。可以显式指定，也可以让 Skill 根据车型选择或随机。
-- 当 HUD 需要品牌名时使用胡诌出的虚构名称，默认不修改照片中的原包装和文字。
+<p align="center"><strong>给生活照加上 GTA VI 风格的 PS5 互动提示。</strong><br>让 Codex 配置场景，用 Python 本地合成，或在修图软件里手动贴图。</p>
+
+<p align="center">
+  <a href="#gallery">效果示例</a> ·
+  <a href="#manual">手动素材</a> ·
+  <a href="#codex">Codex Skill</a> ·
+  <a href="#cli">命令行</a>
+</p>
+
+<a name="gallery"></a>
 
 ## 效果示例
-![虚构品牌可乐](examples/curfew-cola-hud.png)
-![潮汕牛肉火锅](examples/02-hot-pot-hud.png)
-![三文鱼刺身](examples/04-salmon-sashimi-hud.png)
-![模型车与矿泉水](examples/03-water-and-model-car-hud.png)
+
+<table>
+  <tr>
+    <td width="50%"><a href="examples/02-hot-pot-hud.png"><img src="examples/02-hot-pot-hud.png" alt="潮汕牛肉火锅旁的三角按键、粉色生命图标和物品名" width="100%"></a></td>
+    <td width="50%"><a href="examples/03-water-and-model-car-hud.png"><img src="examples/03-water-and-model-car-hud.png" alt="矿泉水和模型车旁的 PS5 互动提示" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>潮汕牛肉火锅</strong></td>
+    <td align="center"><strong>矿泉水与模型车</strong></td>
+  </tr>
+</table>
+
+提示由按键、状态图标和可自定义的短标签组成。手持饮品可显示 `R1`、精力与专注，猫狗可以只显示 `△` 和专注，车辆支持双行提示和警报图标。标签支持简体中文和英文。 [场景规则](references/scenes.md) · [更多示例](examples)
+
+<a name="manual"></a>
+
+## 手动贴图
+
+素材目录含 **53 张透明 PNG**，包括 12 张独立图标、7 张无字组合和 34 张中英预设。可在 GitHub 打开单张 PNG 下载，也可以用仓库首页的 **Code → Download ZIP** 下载全部文件。 [浏览素材](out/GTA6-Life-HUD-Assets) · [使用说明](out/GTA6-Life-HUD-Assets/README.txt)
+
+选好 PNG 后，把它作为新图层拖进修图软件，等比缩放，再放到互动对象附近。自定义文字时，使用无字组合并添加文字图层。圆形按键的直径可以先调到照片短边的 4–6%。
+
+<p align="center"><a href="out/GTA6-Life-HUD-Assets/Preview.png"><img src="out/GTA6-Life-HUD-Assets/Preview.png" alt="透明素材预览，包含按键、状态图标、无字组合和中英预设" width="740"></a></p>
+
+<a name="codex"></a>
+
 ## 在 Codex 中使用
 
-### 安装
-把这个 Github 网址发给你的 Agent，让它把这个 skill 安装到你的用户或项目目录。
+1. 把完整的 `gta6-life-hud` 文件夹放进项目的 `.agents/skills/`，或放进个人目录的 `~/.agents/skills/`。安装完成后可按需重启 Codex。 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+2. 附上照片并调用 `$gta6-life-hud`。可以指定 HUD 的语言、互动对象和标签。 [Skill 工作流](SKILL.md)
 
-手动安装：把完整的 `gta6-life-hud` 文件夹复制到项目的 `.agents/skills/`，或放到用户目录的 `~/.agents/skills/`。使用 `$gta6-life-hud` 调用并附上照片。 [Codex Skill 文档](https://developers.openai.com/codex/skills)
+> $gta6-life-hud 给手里的咖啡加英文饮用提示，HUD 上的品牌名用 BAD HABIT BREW。
 
-### 使用示例：
+虚构品牌可用在 HUD 标签上，合成器会保留照片中的包装和原有文字。
 
-> $gta6-life-hud 给这些图片中的主要物品添加 HUD。
-> 用 $gta6-life-hud 给这张照片加 GTA 6 HUD。可乐用英文，品牌编一个，同时修改包装，让它看起来就像是GTA6游戏中的物品一样。
+<a name="cli"></a>
 
-## 直接运行
+## 在本地用 Python 合成
 
-需要 Python 3.10+。在仓库根目录执行以下命令，将 `photo.jpg` 换成你的图片。可以在示例 JSON 中调节提示位置。
-```sh
+需要 **Python 3.10 或更新版本**。克隆仓库并安装依赖。
+
+~~~sh
+git clone https://github.com/DEYIF/gta6-life-hud.git
+cd gta6-life-hud
 python -m pip install -r requirements.txt
-python scripts/life_hud.py photo.jpg examples/coffee.en.json photo-gta6-hud.png
-```
+~~~
 
-支持 PNG、JPEG 和 WebP 输出。英文使用随附的 Barlow Condensed ExtraBold，中文使用系统 CJK 字体。需要指定字体时传入 `--font` 和字体文件路径。所有图层在本地合成。
+把照片保存为仓库根目录下的 `photo.jpg`，或在下面的命令中换成实际路径。
 
-从 [SKILL.md](SKILL.md) 查看 Skill 工作流，从 [场景规则](references/scenes.md) 查看完整的 JSON 字段和实机依据。
+~~~sh
+python scripts/life_hud.py photo.jpg examples/coffee.en.json coffee-gta6-hud.png
+~~~
 
-## DIY
+示例配置会生成一条英文饮用提示。将 `scene` 改为适合照片的场景，并调整 `x`、`y` 将提示组移到目标附近。另有一个带警报图标的中文车辆示例。 [英文咖啡配置](examples/coffee.en.json) · [中文车辆配置](examples/vehicle.zh.json) · [JSON 字段说明](references/scenes.md#json-plan)
 
-`[](out\)` 文件夹下放置了一些可用于自己动手P图的标识组件，可导入软件中手动P图。
+输出格式由扩展名决定，支持 PNG、JPEG 和 WebP。英文默认使用随附的 Barlow Condensed ExtraBold，中文使用系统 CJK 字体。渲染中文时也可以通过 `--font <字体文件>` 指定字体。
 
-![DIY Preview](out\GTA6-Life-HUD-Assets\Preview.png)
+## 参与贡献
+
+欢迎提交场景示例、文档改进和修复。反馈渲染问题时，可以附上使用的 JSON、命令及输出截图。 [GitHub Issues](https://github.com/DEYIF/gta6-life-hud/issues)
 
 ## 许可
 
-项目代码、文档及自行绘制的示意图采用 [MIT](LICENSE)。随附字体由 Barlow Project Authors 发布，采用 [SIL Open Font License 1.1](assets/Barlow-OFL.txt)。 [字体来源](https://github.com/google/fonts/tree/89f5431ff0db41bd2fe3f7ba21a723a01622428b/ofl/barlowcondensed)
+项目代码、文档及自行绘制的示意图采用 MIT 许可。随附的 Barlow 字体由 Barlow Project Authors 发布，采用 SIL Open Font License 1.1。 [MIT](LICENSE) · [字体许可](assets/Barlow-OFL.txt)

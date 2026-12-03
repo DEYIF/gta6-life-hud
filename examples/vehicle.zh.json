@@ -1,0 +1,13 @@
+{
+  "language": "zh",
+  "targets": [
+    {
+      "scene": "vehicle_locked",
+      "x": 0.58,
+      "y": 0.32,
+      "align": "left",
+      "variant": "clone_key",
+      "alarm": true
+    }
+  ]
+}
