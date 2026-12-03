@@ -34,6 +34,8 @@ SHOULDER_BUTTONS = {"l1", "l2", "r1", "r2"}
 OUTPUT_FORMATS = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
 CJK = re.compile(r"[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\U00020000-\U000323af]")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
+IMAGE_ICONS = {"waink": ASSETS / "waink.png"}
+WAINK_RETICLE = ASSETS / "waink-reticle.png"
 
 
 def _font_candidates(chinese: bool):
@@ -86,6 +88,12 @@ def _check_chinese_glyphs(font, text: str):
         glyph = font.getmask(character)
         if (glyph.size, bytes(glyph)) == reference:
             raise RenderError(f"The selected font lacks {character!r}. Pass a suitable CJK font with --font.")
+
+
+@lru_cache(maxsize=len(IMAGE_ICONS) + 1)
+def _load_overlay(path):
+    with Image.open(path) as source:
+        return source.convert("RGBA")
 
 
 def _circle(draw, x, y, diameter, fill, outline=None, width=1):
@@ -170,24 +178,27 @@ class Row:
 
 def _measure_row(row, diameter, gap, font_path):
     button = row["button"]
-    if button not in FACE_BUTTONS | SHOULDER_BUTTONS:
-        raise RenderError(f"Unknown PS5 button {button!r}.")
+    parts = []
+    if button is not None:
+        if button not in FACE_BUTTONS | SHOULDER_BUTTONS:
+            raise RenderError(f"Unknown PS5 button {button!r}.")
+        width = round(diameter * 1.17) if button in SHOULDER_BUTTONS else diameter
+        parts.append(("button", button, width))
     text = row.get("text", "")
     chinese = bool(CJK.search(text))
     stroke = max(1, round(diameter * .052))
     font = None
     text_box = (0, 0, 0, 0)
-    parts = [("button", button, round(diameter * 1.17) if button in SHOULDER_BUTTONS else diameter)]
-    parts.extend(("stat", icon, diameter) for icon in row.get("icons", []))
+    parts.extend(("icon", icon, diameter) for icon in row.get("icons", []))
     if text:
         font = _load_font(max(1, round(diameter * (.77 if chinese else .97))), chinese, font_path)
         if chinese:
             _check_chinese_glyphs(font, text)
         text_box = font.getbbox(text, stroke_width=stroke)
         parts.append(("text", text, text_box[2] - text_box[0]))
-    parts.extend(("stat", icon, diameter) for icon in row.get("trailing_icons", []))
+    parts.extend(("icon", icon, diameter) for icon in row.get("trailing_icons", []))
     for kind, value, _ in parts:
-        if kind == "stat" and value not in STAT_COLORS:
+        if kind == "icon" and value not in STAT_COLORS and value not in IMAGE_ICONS:
             raise RenderError(f"Unknown HUD icon {value!r}.")
     width = sum(part[2] for part in parts) + gap * (len(parts) - 1)
     height = max(diameter, text_box[3] - text_box[1])
@@ -201,8 +212,12 @@ def _paint_row(layer, row, left, top, diameter, gap):
         center_x = left + width / 2
         if kind == "button":
             _draw_button(draw, value, center_x, center_y, diameter, width)
-        elif kind == "stat":
-            _draw_stat(draw, value, center_x, center_y, diameter)
+        elif kind == "icon":
+            if value in IMAGE_ICONS:
+                icon = _load_overlay(IMAGE_ICONS[value]).resize((diameter, diameter), Image.Resampling.LANCZOS)
+                layer.alpha_composite(icon, (left, top + (row.height - diameter) // 2))
+            else:
+                _draw_stat(draw, value, center_x, center_y, diameter)
         else:
             box = row.text_box
             draw.text((left - box[0], center_y - (box[1] + box[3]) / 2), value, fill=WHITE,
@@ -295,7 +310,7 @@ def _save_photo(photo, path, output_format, alpha, profile):
 
 
 def render(input_path, output_path, plan, font_path=None):
-    """Render resolved targets at normalized group top anchors and return the output path."""
+    """Composite resolved interaction rows and scan reticles onto a photo."""
     source = Path(input_path)
     output = Path(output_path)
     if source.resolve() == output.resolve():
@@ -307,6 +322,13 @@ def render(input_path, output_path, plan, font_path=None):
     photo, alpha, profile = _read_photo(source)
 
     for group in plan["targets"]:
+        if group.get("reticle"):
+            size = max(1, round(min(photo.size) * .067 * group["scale"]))
+            patch = _load_overlay(WAINK_RETICLE).resize((size, size), Image.Resampling.LANCZOS)
+            left = round(group["x"] * photo.width - size / 2)
+            top = round(group["y"] * photo.height - size / 2)
+            photo.alpha_composite(patch, (left, top))
+            continue
         patch, margin = _draw_group(group, photo.size, font_path)
         alignment = {"left": 0, "center": .5, "right": 1}[group.get("align", "center")]
         left = round(group["x"] * photo.width - alignment * patch.width)

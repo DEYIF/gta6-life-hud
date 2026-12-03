@@ -1,6 +1,6 @@
 ---
 name: gta6-life-hud
-description: Add compact GTA VI-style PS5 interaction prompts and status icons to real-life photos, with Chinese or English labels and optional fictional brands. Use for GTA 6 life HUD photo edits involving food, drinks, cats and dogs, vehicle prompts, or interactive props.
+description: Add GTA VI-style PS5 interaction prompts, status icons, or WAiNK (AI爽窥) scan markers and reticles to real-life photos, with Chinese or English labels and optional fictional brands.
 ---
 
 # GTA 6 Life HUD
@@ -13,6 +13,7 @@ Turn a photo into a plausible GTA VI interaction moment. Follow PS5 retail inter
 2. Pick the scenes that match the visible situation. An explicitly requested vehicle variant sets the intended scene. Otherwise choose by vehicle type, with a random compatible variant when the type is unclear. Select only the subjects that support an interaction and have space for a prompt. See [scene rules and JSON fields](references/scenes.md).
 3. Use the user's requested HUD language, or follow the language of the request. Use short uppercase English or concise Chinese. A pet may use icons alone. Use a generic item label by default. When the HUD needs a brand, coin a short fictional name in the chosen language and reuse it across the batch. Apply that name to the HUD via `fictional_brand`. Preserve the original packaging and lettering.
 4. Put one compact floating prompt above or beside each target. Leave room for the two rows on a locked car. Place prompts away from faces, interacting hands, and recognizable product details. Communicate buffs with their icons. Use similar icon sizes across comparable subjects.
+5. Use `waink_reticle` for the WAiNK (AI爽窥) camera reticle with four white corners and a six-petal center mark. Center it on the requested subject, or use its default screen-center position. Use `waink_scan` for the WAiNK badge, with `show_prompt: true` when the user wants R1. [Transparent scan reticle](assets/waink-reticle.png) · [WAiNK badge](assets/waink.png)
 
 ## Render and deliver
 

@@ -10,11 +10,13 @@
 02-Status       health 生命、stamina 精力、focus 专注、alarm 警报
 03-Icon-Strips  无文字的常用组合，适合自己加字，也可直接用 triangle-focus 贴猫狗
 04-Presets      zh 简体中文，en 英文。每条提示是一张 PNG，可整体移动缩放
+05-Scan         waink 是扫描徽标，waink-reticle 是中央带六瓣准星的四角扫描框
 
 整条预设文件名
 pickup 拾取 · food 食物 · eat 食用 · protein-bar 蛋白棒 · eat-protein-bar 食用（蛋白棒）
 pour-coffee 倒咖啡 · drink 饮用（咖啡、汽水、水通用）· pet 抚摸 · enter-vehicle 上车
 slim-jim 撬锁 · clone-key 克隆钥匙 · smash-window 砸窗
+waink-scan AI 爽窥扫描提示，包含 R1、扫描标记和中英文标签
 -alarm 表示带红色警报盾牌，-disabled 表示克隆钥匙提示灰显
 
 自己加字

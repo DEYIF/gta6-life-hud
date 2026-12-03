@@ -25,7 +25,7 @@ _SINGLE_ROWS = {
     "pet": ("triangle", "", "", ("focus",)),
     "vehicle_unlocked": ("triangle", "ENTER VEHICLE", "上车", ()),
 }
-_SCENES = (*_SINGLE_ROWS, "vehicle_locked")
+_SCENES = (*_SINGLE_ROWS, "vehicle_locked", "waink_scan", "waink_reticle")
 
 
 def _object(value, path, keys=None):
@@ -125,11 +125,21 @@ def _single_rows(scene, target, path, language):
 def _resolve_target(target, path, language, rng):
     target = _object(target, path)
     scene = _choice(target.get("scene"), f"{path}.scene", _SCENES)
+    if scene == "waink_reticle":
+        _object(target, path, {"scene", "x", "y", "scale"})
+        return {
+            "reticle": True,
+            "x": _number(target.get("x", .5), f"{path}.x", 0, 1),
+            "y": _number(target.get("y", .5), f"{path}.y", 0, 1),
+            "scale": _number(target.get("scale", 1), f"{path}.scale", .25, 3),
+        }
     keys = _TARGET_KEYS
     if scene in _FOOD_SCENES:
         keys = keys | {"food_variant"}
     if scene == "vehicle_locked":
         keys = keys | _LOCKED_CAR_KEYS
+    if scene == "waink_scan":
+        keys = keys | {"show_prompt"}
     _object(target, path, keys)
 
     x = _number(target.get("x"), f"{path}.x", 0, 1)
@@ -139,6 +149,10 @@ def _resolve_target(target, path, language, rng):
 
     if scene == "vehicle_locked":
         rows = _vehicle_rows(target, path, language, rng)
+    elif scene == "waink_scan":
+        show_prompt = _boolean(target.get("show_prompt", False), f"{path}.show_prompt")
+        label = "AI爽窥" if language == "zh" else "WAINK IT"
+        rows = [_row("r1", label, ("waink",)) if show_prompt else _row(None, "", ("waink",))]
     else:
         rows = _single_rows(scene, target, path, language)
 

@@ -32,7 +32,7 @@
 
 ## 手动贴图
 
-素材目录含 **53 张透明 PNG**，包括 12 张独立图标、7 张无字组合和 34 张中英预设。可在 GitHub 打开单张 PNG 下载，也可以用仓库首页的 **Code → Download ZIP** 下载全部文件。 [浏览素材](out/GTA6-Life-HUD-Assets) · [使用说明](out/GTA6-Life-HUD-Assets/README.txt)
+素材目录含 **57 张透明 PNG**，包括 PS5 按键、状态图标、无字组合、中英预设，以及 AI 爽窥徽标和取景器四角框。可在 GitHub 打开单张 PNG 下载，也可以用仓库首页的 **Code → Download ZIP** 下载全部文件。 [浏览素材](out/GTA6-Life-HUD-Assets) · [使用说明](out/GTA6-Life-HUD-Assets/README.txt) · [AI 爽窥徽标](assets/waink.png) · [四角扫描框](assets/waink-reticle.png)
 
 选好 PNG 后，把它作为新图层拖进修图软件，等比缩放，再放到互动对象附近。自定义文字时，使用无字组合并添加文字图层。圆形按键的直径可以先调到照片短边的 4–6%。
 
@@ -46,6 +46,10 @@
 2. 附上照片并调用 `$gta6-life-hud`。可以指定 HUD 的语言、互动对象和标签。 [Skill 工作流](SKILL.md)
 
 > $gta6-life-hud 给手里的咖啡加英文饮用提示，HUD 上的品牌名用 BAD HABIT BREW。
+
+> $gta6-life-hud 在地标上方加一个 AI 爽窥扫描标记。
+
+> $gta6-life-hud 把带六瓣准星的 AI 爽窥扫描框对准车身中央。
 
 虚构品牌可用在 HUD 标签上，合成器会保留照片中的包装和原有文字。
 

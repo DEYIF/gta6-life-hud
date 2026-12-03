@@ -32,7 +32,7 @@ Each prompt combines a button, optional status icons, and a customizable label. 
 
 ## Edit by hand
 
-The asset folder contains **53 transparent PNGs**, including 12 individual icons, 7 icon strips, and 34 presets in Chinese and English. Open an individual PNG on GitHub to download it, or use **Code → Download ZIP** on the repository home page for all files. [Browse assets](out/GTA6-Life-HUD-Assets) · [Asset guide in Chinese](out/GTA6-Life-HUD-Assets/README.txt)
+The asset folder contains **57 transparent PNGs**, including PS5 buttons, status icons, icon strips, bilingual presets, the WAiNK badge, and its four-corner camera reticle. Open an individual PNG on GitHub to download it, or use **Code → Download ZIP** on the repository home page for all files. [Browse assets](out/GTA6-Life-HUD-Assets) · [Asset guide in Chinese](out/GTA6-Life-HUD-Assets/README.txt) · [WAiNK badge](assets/waink.png) · [Camera reticle](assets/waink-reticle.png)
 
 Drag a PNG into your photo editor as a new layer, resize it proportionally, and place it near the subject. To write your own label, use an icon strip and add a text layer. A good starting diameter for the round buttons is 4–6% of the photo’s shorter edge.
 
@@ -46,6 +46,10 @@ Drag a PNG into your photo editor as a new layer, resize it proportionally, and 
 2. Attach your photo and invoke `$gta6-life-hud`. You can specify the HUD language, subjects, and labels. [Skill workflow](SKILL.md)
 
 > $gta6-life-hud Add an English drink prompt to the coffee in my hand. Use BAD HABIT BREW as the HUD label.
+
+> $gta6-life-hud Add a WAiNK scan marker above the landmark.
+
+> $gta6-life-hud Aim the WAiNK reticle with its six-petal center mark at the car.
 
 The HUD can display a fictional brand as its label. The compositor leaves the packaging and existing lettering in the photo intact.
 
