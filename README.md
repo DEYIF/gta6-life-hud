@@ -9,10 +9,10 @@
 - 当 HUD 需要品牌名时使用胡诌出的虚构名称，默认不修改照片中的原包装和文字。
 
 ## 效果示例
-![用 \[$gta6-life-hud]\(C:/Users/deyif//.agents/skills/gta6-life-hud/SKILL.md) 给这张照片加 GTA 6 HUD。可乐用英文，品牌编一个，同时修改包装，让它看起来就像是GTA6游戏中的物品一样。](examples/curfew-cola-gta6-hud.png)
-![[$gta6-life-hud](C:/Users/deyif//.agents/skills/gta6-life-hud/SKILL.md) 为这些图片中的主要物品添加HUD](examples/02-hot-pot-hud.png)
-![[$gta6-life-hud](C:/Users/deyif//.agents/skills/gta6-life-hud/SKILL.md) 为这些图片中的主要物品添加HUD](examples/04-salmon-sashimi-hud.png)
-![[$gta6-life-hud](C:/Users/deyif//.agents/skills/gta6-life-hud/SKILL.md) 为这些图片中的主要物品添加HUD](examples/03-water-and-model-car-hud.png)
+![虚构可乐](examples/curfew-cola-gta6-hud.png)
+![潮汕牛肉火锅](examples/02-hot-pot-hud.png)
+![三文鱼刺身](examples/04-salmon-sashimi-hud.png)
+![模型车与矿泉水](examples/03-water-and-model-car-hud.png)
 ## 在 Codex 中使用
 
 ### 安装
@@ -23,7 +23,7 @@
 ### 使用示例：
 
 > $gta6-life-hud 给这些图片中的主要物品添加 HUD。
-> 用 $gta6-life-hud 给这几张照片加 GTA 6 HUD。咖啡用英文，品牌编一个。车门用中文「撬锁条」。猫只放图标。
+> 用 $gta6-life-hud 给这张照片加 GTA 6 HUD。可乐用英文，品牌编一个，同时修改包装，让它看起来就像是GTA6游戏中的物品一样。
 
 ## 直接运行
 
