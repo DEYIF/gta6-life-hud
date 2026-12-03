@@ -9,7 +9,7 @@
 - 当 HUD 需要品牌名时使用胡诌出的虚构名称，默认不修改照片中的原包装和文字。
 
 ## 效果示例
-![虚构品牌可乐](examples/curfew-cola-gta6-hud.png)
+![虚构品牌可乐](examples/curfew-cola-hud.png)
 ![潮汕牛肉火锅](examples/02-hot-pot-hud.png)
 ![三文鱼刺身](examples/04-salmon-sashimi-hud.png)
 ![模型车与矿泉水](examples/03-water-and-model-car-hud.png)
