@@ -37,6 +37,12 @@ python scripts/life_hud.py photo.jpg examples/coffee.en.json photo-gta6-hud.png
 
 从 [SKILL.md](SKILL.md) 查看 Skill 工作流，从 [场景规则](references/scenes.md) 查看完整的 JSON 字段和实机依据。
 
+## DIY
+
+`[](out\)` 文件夹下放置了一些可用于自己动手P图的标识组件，可导入软件中手动P图。
+
+![DIY Preview](out\GTA6-Life-HUD-Assets\Preview.png)
+
 ## 许可
 
 项目代码、文档及自行绘制的示意图采用 [MIT](LICENSE)。随附字体由 Barlow Project Authors 发布，采用 [SIL Open Font License 1.1](assets/Barlow-OFL.txt)。 [字体来源](https://github.com/google/fonts/tree/89f5431ff0db41bd2fe3f7ba21a723a01622428b/ofl/barlowcondensed)
