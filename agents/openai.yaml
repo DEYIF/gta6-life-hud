@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTA 6 Life HUD"
+  short_description: "Add GTA 6-style PS5 prompts to real-life photos"
+  default_prompt: "用 $gta6-life-hud 给我的照片叠加符合 PS5 正式版互动逻辑的 GTA 6 HUD。"
